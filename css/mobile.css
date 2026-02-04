@@ -1,3 +1,17 @@
+@media screen and (max-width: 1680px) {
+    .text-box-set {
+        position: relative;
+        left: 42%;
+    }
+}
+
+@media screen and (max-width: 1400px) {
+    .text-box-set {
+        position: relative;
+        left: 42%;
+    }
+}
+
 /* 태블릿 및 모바일용 반응형 설정 */
 @media screen and (max-width: 1200px) {
 

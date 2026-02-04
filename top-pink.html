@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>top-pink</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/mobile.css" />
+    <script src="https://kit.fontawesome.com/e81da6d86a.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="event">open기념 10% sale</div>
+    <div id="header">
+        <div class="m-btn"><a href="#"><i class="fa-solid fa-bars"></i></a></div>
+
+        <div class="m-gnb">
+            <ul class="menu">
+                <li>
+                    <a href="#">ALL</a>
+                </li>
+                <li>
+                    <a href="#">OUTER</a>
+                </li>
+                <li>
+                    <a href="top.html">TOP</a>
+                </li>
+                <li>
+                    <a href="#">BOTTOM</a>
+                </li>
+                <li>
+                    <a href="#">DRESS</a>
+                </li>
+                <li>
+                    <a href="#">SHOES/BAG</a>
+                </li>
+                <li>
+                    <a href="#">ACC</a>
+                </li>
+                <li>
+                    <a href="#">Login</a>
+                </li>
+                <li>
+                    <a href="#">Cart</a>
+                </li>
+                <li>
+                    <div class="line1"></div>
+                </li>
+        </div>
+        <div class="center">
+
+            <a href="index.html"><img class="logo" src="images/logo.png"></a>
+            <nav>
+                <ul id="gnb">
+                    <li><a href="#">Login</a></li>
+                    <li><a href="#">Cart</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </div>
+    <script>
+        // ============================
+        // 모바일 아코디언 메뉴 (div 구조)
+        // ============================
+
+        const depth1 = document.querySelectorAll(".menu > li");
+
+        depth1.forEach((item) => {
+            const btn = item.querySelector("div");
+            if (!btn) return;
+
+            btn.addEventListener("click", function (e) {
+                e.stopPropagation();
+
+                let sub = item.querySelector(".sub");
+
+                // 모든 메뉴 닫기
+                depth1.forEach((other) => {
+                    if (other !== item) {
+                        other.querySelector("div")?.classList.remove("active");
+                        const otherSub = other.querySelector(".sub");
+                        if (otherSub) otherSub.style.height = "0px";
+                    }
+                });
+
+                // 현재 열기/닫기
+                btn.classList.toggle("active");
+
+                if (sub) {
+                    if (btn.classList.contains("active")) {
+                        const subItems = sub.querySelectorAll("li").length;
+                        const liHeight = sub.querySelector("li").clientHeight;
+                        sub.style.height = subItems * liHeight + "px";
+                    } else {
+                        sub.style.height = "0px";
+                    }
+                }
+            });
+        });
+        // ============================
+        // 모바일 메뉴 열기/닫기
+        // ============================
+
+        const mBtn = document.querySelector(".m-btn");
+        const mGnb = document.querySelector(".m-gnb");
+        const header = document.querySelector("#header");
+
+        mBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
+            mGnb.classList.toggle("move");
+            header.classList.toggle("on");
+        });
+    </script>
+</body>
+
+</html>
