@@ -228,7 +228,7 @@ nav {
     /* 박스가 많아지면 다음 줄로 넘김 */
     gap: 20px;
     /* 박스 사이의 간격을 20px로 고정 */
-    justify-content: flex-start;
+    justify-content: center;
     margin-top: 200px;
 }
 
