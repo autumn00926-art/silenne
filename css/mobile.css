@@ -1,7 +1,18 @@
 @media screen and (max-width: 1680px) {
+    #container .center {
+        margin: 0 auto;
+        width: 90%;
+
+    }
+
+    .a-images-top img {
+
+        max-width: 320px;
+
+    }
     .text-box-set {
         position: relative;
-        left: 42%;
+        left: 38%;
     }
 }
 
@@ -13,7 +24,33 @@
 }
 
 /* 태블릿 및 모바일용 반응형 설정 */
-@media screen and (max-width: 1200px) {
+@media screen and (max-width: 1280px) {
+    .a-images-top {
+        display: flex !important;
+        flex-direction: column !important;
+        /* 세로 한 줄 정렬 */
+        align-items: center !important;
+        /* 가운데 정렬 */
+        gap: 20px !important;
+        /* 이미지 사이 간격 */
+        margin: 0 auto !important;
+        padding: 20px 0;
+        width: 100% !important;
+    }
+
+    .a-images-top img {
+
+        width: 90% !important;
+        /* 화면 너비의 90%로 일정하게 */
+        max-width: 500px;
+        /* 너무 커지지 않게 제한 */
+        height: auto !important;
+        margin: 0 !important;
+        /* 데스크톱에서 줬던 마진들 제거 */
+        padding: 0 !important;
+        position: static !important;
+        /* absolute로 잡힌 위치 해제 */
+    }
 
     /* 1. 전체 컨테이너 및 이미지 세트 초기화 */
     .a-images-set,
