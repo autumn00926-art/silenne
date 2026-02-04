@@ -32,31 +32,45 @@ body {
   display: flex;
 }
 
+/* 1. 헤더 중앙 컨테이너 설정 */
 #header .center {
-  width: 1280px;
+  width: 80% !important;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 0;
-
+  position: relative;
+  /* 로고 배치의 기준점이 됩니다 */
+  justify-content: center;
+  /* 내부 요소들을 기본적으로 중앙 정렬 */
+  height: 60px;
+  /* 로고 높이에 맞춰 적절히 조절 */
 }
 
-/* 로고 */
+/* 2. 로고 정중앙 배치 (가장 확실한 방법) */
 .logo {
-  font-size: 40px;
-  font-weight: 700;
-  color: #74eaff;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  /* 정확히 자신의 절반만큼 되돌려 정중앙 고정 */
+  margin-left: 0 !important;
+  /* 기존의 525px 마진을 반드시 제거해야 합니다 */
   height: 30px;
-  margin-left: 525px;
-
+  z-index: 10;
 }
 
-/* 메뉴 */
+/* 3. 메뉴(로그인/카트)를 오른쪽 끝으로 밀기 */
+nav {
+  margin-left: auto;
+  /* 왼쪽의 모든 공간을 밀어내어 메뉴를 오른쪽 끝으로 보냅니다 */
+}
+
 #gnb {
   display: flex;
-  gap: 80px;
-  margin-left: 300px;
+  gap: 40px;
+  /* 1920 화면에서는 너무 멀지 않게 간격 조정 */
+  margin-left: 0 !important;
 }
 
 #gnb>li a {
@@ -108,6 +122,8 @@ body {
 
 .menu {
   width: 300px;
+  padding-left: 10px;
+  background-color: #fff;
 }
 
 /*실제 클릭할 버튼메뉴 역할*/

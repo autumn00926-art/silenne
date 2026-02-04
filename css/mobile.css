@@ -80,6 +80,18 @@
     }
 
 
+    .top-box {
+        /* 태블릿에서는 2개씩 배치 */
+        width: calc((100% - 20px) / 2);
 
+    }
 
+}
+
+@media screen and (max-width: 640px) {
+    .top-box {
+        /* 태블릿에서는 2개씩 배치 */
+        width: calc((100% - 20px) / 1);
+
+    }
 }
